@@ -117,17 +117,17 @@ body {
 }
 .hero-text h1 {
   font-family: 'Courier New', Courier, monospace;
-  font-size: clamp(20px, 2.4vw, 32px);
+  font-size: clamp(28px, 3.2vw, 48px);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
   line-height: 1.3;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .hero-text p {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 15px;
+  font-size: clamp(14px, 1.2vw, 18px);
   color: #ccc;
   letter-spacing: 0.06em;
 }
@@ -214,7 +214,7 @@ footer {
 </main>
 
 <footer>
-  <p>Copyright &copy; 2023 Osprey Global - All Rights Reserved.</p>
+  <p>Copyright &copy; 2026 Osprey Global - All Rights Reserved.</p>
 </footer>
 
 <div class="cookie-banner" id="cookieBanner">
@@ -223,6 +223,90 @@ footer {
     <p>We use cookies to analyze website traffic and optimize your website experience. By accepting our use of cookies, your data will be aggregated with all other user data.</p>
   </div>
   <button class="cookie-accept" onclick="document.getElementById('cookieBanner').hidden=true">Accept</button>
+</div>
+
+<!-- Chat button -->
+<style>
+.chat-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #333;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  z-index: 150;
+  transition: background 0.2s, transform 0.2s;
+}
+.chat-btn:hover { background: #1a2744; transform: scale(1.08); }
+.chat-btn svg { width: 24px; height: 24px; fill: #fff; }
+.chat-popup {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  width: 300px;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  z-index: 150;
+  display: none;
+  flex-direction: column;
+}
+.chat-popup.open { display: flex; }
+.chat-popup-header {
+  background: #1a2744;
+  color: #fff;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-popup-header button {
+  background: none; border: none; color: #fff;
+  font-size: 18px; cursor: pointer; line-height: 1;
+}
+.chat-popup-body {
+  padding: 20px 16px;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+.chat-popup-body a {
+  display: inline-block;
+  margin-top: 14px;
+  background: #1a2744;
+  color: #fff;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.chat-popup-body a:hover { background: #333; }
+</style>
+
+<button class="chat-btn" onclick="document.querySelector('.chat-popup').classList.toggle('open')" aria-label="Chat with us">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+</button>
+
+<div class="chat-popup">
+  <div class="chat-popup-header">
+    Chat with us
+    <button onclick="document.querySelector('.chat-popup').classList.remove('open')" aria-label="Close">&times;</button>
+  </div>
+  <div class="chat-popup-body">
+    <p>Have a question or need a quote? We'd love to hear from you.</p>
+    <a href="/contact-us">Send us a message &rarr;</a>
+  </div>
 </div>
 
 <script>
